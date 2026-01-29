@@ -23,7 +23,7 @@ from langgraph.checkpoint.memory import MemorySaver
 
 model = ChatOpenAI(
     model="zai-org/GLM-4.6",
-    api_key="sk-cbvuudzwnudxzknkydnvfhtlhrxvxymmrghjjemepdopsykb",
+    api_key="api_key",
     base_url="https://api.siliconflow.cn/v1",
 )
 
