@@ -20,14 +20,20 @@ from langgraph.checkpoint.memory import MemorySaver
 # =============================================================================
 # Configuration
 # =============================================================================
-
+# LLM Configuration - load from environment variables
 model = ChatOpenAI(
-    model="zai-org/GLM-4.6",
-    api_key="api_key",
-    base_url="https://api.siliconflow.cn/v1",
+    model=os.getenv("LLM_MODEL", "zai-org/GLM-4.6"),
+    api_key=os.getenv("LLM_API_KEY"),
+    base_url=os.getenv("LLM_BASE_URL", "https://api.siliconflow.cn/v1"),
 )
 
-db = SQLDatabase.from_uri("mysql+pymysql://root:123456@localhost/info")
+# Database Configuration - load from environment variables
+db_user = os.getenv("DB_USER", "root")
+db_password = os.getenv("DB_PASSWORD")
+db_host = os.getenv("DB_HOST", "localhost")
+db_name = os.getenv("DB_NAME", "info")
+db_uri = f"mysql+pymysql://{db_user}:{db_password}@{db_host}/{db_name}"
+db = SQLDatabase.from_uri(db_uri)
 
 from langchain_community.agent_toolkits import SQLDatabaseToolkit
 
